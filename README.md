@@ -1,8 +1,12 @@
 # Scrapbook UI
 
+[npm](https://www.npmjs.com/package/scrapbook-ui) · [Skill 指南](skill/SKILL.md) · [离线参考页](skill/references/icon-library.html) · [署名与使用说明](NOTICE.md)
+
 Codex skill for kawaii scrapbook web interfaces with 234 local SVGs, illustrated navigation, sticker lettering and an offline icon browser.
 
 为网页设计手账风界面。附 234 枚 SVG、可离线搜索的图标库、贴纸字标与导航示例，以及配色和交互动效指南。
+
+<p align="center"><img src="skill/assets/icons/stickers/strawberry-cake.svg" width="62" height="62" alt="strawberry cake"> <img src="skill/assets/icons/stickers/polaroid.svg" width="62" height="62" alt="polaroid"> <img src="skill/assets/icons/stickers/lemon-soda.svg" width="62" height="62" alt="lemon soda"> <img src="skill/assets/icons/stickers/cassette.svg" width="62" height="62" alt="cassette"> <img src="skill/assets/icons/stickers/love-letter.svg" width="62" height="62" alt="love letter"> <img src="skill/assets/icons/stickers/shooting-star.svg" width="62" height="62" alt="shooting star"></p>
 
 ## 安装 · Install
 
@@ -27,6 +31,8 @@ npx scrapbook-ui@latest --global
 | `--help` | 查看命令帮助 |
 
 技能目录已经存在时，内容相同会跳过，内容不同时会保留原文件并停止。升级时可以先下载到另一个目录，对比并备份本地修改。
+
+克隆仓库后，在仓库根目录执行 `node bin/install.cjs --global` 即可从本地安装。离线参考页可以下载后用浏览器打开。
 
 ## 使用 · Usage
 

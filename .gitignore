@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+__pycache__/
+*.pyc
+.DS_Store
+work/
+skill/work/
+.agents/
+.env
+.env.*
+.npmrc
