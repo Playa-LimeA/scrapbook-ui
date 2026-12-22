@@ -1,0 +1,32 @@
+{
+  "name": "scrapbook-ui",
+  "version": "1.0.0",
+  "description": "Codex skill for kawaii scrapbook web interfaces with 234 local SVGs, illustrated navigation, sticker lettering and an offline icon browser.",
+  "keywords": [
+    "agent-skills",
+    "codex",
+    "codex-skill",
+    "svg",
+    "kawaii",
+    "scrapbook",
+    "web-design",
+    "ui",
+    "scrapbook-icons"
+  ],
+  "license": "SEE LICENSE IN NOTICE.md",
+  "bin": {
+    "scrapbook-ui": "bin/install.cjs"
+  },
+  "files": [
+    "bin/install.cjs",
+    "skill/",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

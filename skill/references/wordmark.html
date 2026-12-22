@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 公寓 · 手绘贴纸字标</title>
+  <style>
+    :root {
+      --ink: #302d4e;
+      --violet: #5752d4;
+      --lavender: #efeaff;
+      --line: #e4dfee;
+      --quiet: #645a7d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fffcf6 radial-gradient(#e9e3dc 1px, transparent 1.2px) center top / 22px 22px;
+      color: var(--ink);
+      font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(990px, 92%); margin: clamp(24px, 7vh, 76px) auto; }
+    h1, h2, p, figure, fieldset { margin: 0; }
+    h1 { font-size: clamp(22px, 3.2vw, 34px); line-height: 1.55; letter-spacing: -.04em; }
+    h1 span { background: linear-gradient(transparent 76%, #ffe39c 76% 92%, transparent 92%); }
+    h2 { font-size: 22px; }
+    button, a {
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #4e43a7;
+      background: #fff;
+      padding: 8px 14px;
+      line-height: 1.5;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 2px .5px #e3ddec;
+    }
+    button:hover, a:hover { background: var(--lavender); }
+    :focus-visible { outline: 3px solid #393359; outline-offset: 3px; }
+    .heading, .actions, .steps, .sizes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .heading { justify-content: space-between; }
+    .steps { margin: 26px 0 36px; gap: 10px; }
+    .steps button { color: var(--ink); font-size: 15px; padding-inline: 16px; }
+    .steps [aria-pressed=true] { background: var(--violet); color: white; border-color: var(--violet); box-shadow: 0 3px #393586; }
+    .workspace { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(24px, 4vw, 50px); }
+    .preview { min-width: 0; }
+    .sheet {
+      position: relative;
+      background: #e8e4fb;
+      border-radius: 21px;
+      border: 9px solid white;
+      padding: 7% 5%;
+      box-shadow: 0 3px 1px #e6dfd6, 0 6px 14px #56415a13;
+    }
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: -19px;
+      left: 6%;
+      width: 20%;
+      height: clamp(18px, 2.6vw, 27px);
+      background: #a4a0f6e8 radial-gradient(white 1.3px, transparent 1.6px) center / 9px 9px;
+      transform: rotate(-7deg);
+      clip-path: polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%);
+    }
+    .sheet svg { width: 100%; display: block; height: auto; overflow: visible; }
+    .sizes { justify-content: space-around; margin-top: 22px; }
+    .sizes figure { display: grid; grid-template-rows: 60px auto; place-items: center; font-size: 13px; color: var(--quiet); }
+    .sizes img { height: auto; }
+    .instructions { min-height: 116px; }
+    .instructions p { margin-top: 6px; color: #514964; }
+    fieldset { border: 0; border-top: 1px solid #dfd8e9; padding: 14px 0 0; min-width: 0; }
+    legend { padding-right: 12px; font-weight: 750; }
+    label { display: grid; grid-template-columns: 26px 1fr 38px; align-items: center; gap: 12px; padding-block: 5px; font-weight: 700; }
+    input { width: 100%; min-width: 0; margin: 0; accent-color: var(--violet); cursor: pointer; }
+    output { font-variant-numeric: tabular-nums; text-align: right; color: #4e43a7; }
+    .actions { margin: 16px 0 12px; }
+    .actions button:first-child { background: #efeaff; border-color: #d2c8ef; }
+    .actions button:first-child:hover { background: #e4daff; }
+    .hint { color: var(--quiet); font-size: 14px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .wink-flare { transform-box: fill-box; transform-origin: center; transition: transform .26s cubic-bezier(.18,.87,.29,1); }
+      .sheet:is(:hover, :focus-visible) .wink-flare { transform: rotate(90deg) scale(1.14); }
+    }
+    @media (max-width: 800px) {
+      main { max-width: 600px; }
+      .workspace { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .instructions { min-height: 0; margin-bottom: 18px; }
+      .steps { gap: 6px; }
+      .steps button { flex: 1; font-size: 14px; padding-inline: 6px; }
+    }
+    @media (max-width: 480px) {
+      main { margin-top: 20px; }
+      .heading { gap: 6px; }
+      h1 { font-size: 20px; }
+      a { font-size: 13px; padding: 7px 9px; }
+      .steps { margin: 20px 0 28px; }
+      .steps button { font-size: 13px; line-height: 1.25; padding: 8px 3px; border-radius: 10px; }
+      .steps button span { display: block; }
+      .sheet { padding: 6% 3%; border-width: 6px; }
+      .sheet::before { top: -13px; }
+      .sizes { gap: 4px; margin-top: 10px; }
+      .sizes figure { grid-template-rows: 56px auto; }
+      h2 { font-size: 19px; }
+      .instructions p { font-size: 15px; }
+    }
+    @media (max-width: 375px) {
+      .sizes figure:nth-child(2) { display: none; }
+      h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="heading">
+    <h1>AI 公寓 · <span>手绘贴纸字标</span></h1>
+    <a id="save" download="ai-apartment.svg">保存当前 SVG</a>
+  </header>
+  <div class="steps" role="group" aria-label="查看绘制步骤">
+    <button>圆头<span>笔画</span></button>
+    <button>右倾<span>上扬</span></button>
+    <button>贴纸<span>白边</span></button>
+    <button>深色<span>下沿</span></button>
+    <button>星芒<span>点缀</span></button>
+  </div>
+  <div class="workspace">
+    <div class="preview">
+      <div class="sheet" tabindex="0" role="img" aria-label="AI 公寓字标放大预览"></div>
+      <div class="sizes" aria-label="页眉实际尺寸">
+        <figure><img width="143" alt="宽版字标"><figcaption>143 px</figcaption></figure>
+        <figure><img width="101" alt="中版字标"><figcaption>101 px</figcaption></figure>
+        <figure><img width="86" alt="窄版字标"><figcaption>86 px</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <section class="instructions" aria-live="polite">
+        <h2 id="title"></h2>
+        <p id="note"></p>
+      </section>
+      <fieldset>
+        <legend>字面线宽</legend>
+        <label>AI<input id="ai" type="range" min="6" max="22" step="0.1" value="19"><output for="ai">19</output></label>
+        <label>公<input id="gong" type="range" min="6" max="20" step="0.1" value="14"><output for="gong">14</output></label>
+        <label>寓<input id="yu" type="range" min="4" max="16" step="0.1" value="7.9"><output for="yu">7.9</output></label>
+      </fieldset>
+      <div class="actions">
+        <button id="uniform">统一线宽</button>
+        <button id="reset">恢复原稿</button>
+      </div>
+      <p class="hint">试着把三组线宽都调到 14，看「寓」中间的白缝和 A 的三角留白有什么变化。</p>
+    </div>
+  </div>
+</main>
+<template id="artwork">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 344 134" width="688" height="268"
+     role="img" aria-label="AI 公寓" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="apt-ai">
+      <path d="M19 92 Q33 60 55 27 Q59 21 61 29 Q68 63 72 91 M34 73 Q56 68 77 66" />
+      <path d="M112 38 L97 91" />
+    </g>
+    <g id="apt-gong">
+      <path d="M162 29 Q151 45 131 55 M182 28 Q191 43 208 50" />
+      <path d="M171 53 Q158 73 142 87 Q170 86 193 78 M183 69 L199 90" />
+    </g>
+    <g id="apt-yu">
+      <path d="M256 13 L259 19 M224 36 L225 26 Q259 23 294 24 L293 34" />
+      <path d="M236 38 L235 61 L281 59 L282 36 Z M237 49.5 L281 47.5 M259 37 L258 84" />
+      <path d="M225 95 L226 73 Q253 71 291 70 L290 95 L283 95 M240 87 L272 84 M271 81 L275 88" />
+    </g>
+  </defs>
+  <g id="apt-letters" transform="rotate(-3 166 60) translate(8 1) skewX(-7)">
+    <g id="apt-shadow" stroke="#353054" transform="translate(0 4.5)">
+      <use href="#apt-ai" stroke-width="36" />
+      <use href="#apt-gong" stroke-width="31" />
+      <use href="#apt-yu" stroke-width="24.9" />
+    </g>
+    <g id="apt-outline" stroke="#353054">
+      <use href="#apt-ai" stroke-width="36" />
+      <use href="#apt-gong" stroke-width="31" />
+      <use href="#apt-yu" stroke-width="24.9" />
+    </g>
+    <g id="apt-paper" stroke="#ffffff">
+      <use href="#apt-ai" stroke-width="31" />
+      <use href="#apt-gong" stroke-width="26" />
+      <use href="#apt-yu" stroke-width="19.9" />
+    </g>
+    <g id="apt-ink" stroke="#5955d8">
+      <use href="#apt-ai" stroke-width="19" />
+      <use href="#apt-gong" stroke-width="14" />
+      <use href="#apt-yu" stroke-width="7.9" />
+    </g>
+  </g>
+  <g id="apt-accents" stroke="#393359">
+    <path class="wink-flare" d="M121 2 Q123 20 140 22 Q123 24 118 41 Q116 25 100 22 Q116 19 121 2Z"
+          fill="#ffc452" stroke-width="3.7" />
+    <path d="M298 2 Q299 14 312 16 Q300 19 297 30 Q295 19 284 16 Q295 14 298 2Z"
+          fill="#ff8b79" stroke-width="3.5" />
+    <path d="M312 54 l13 -9 M313 68 l14 3" stroke-width="5.6" />
+  </g>
+</svg>
+</template>
+<script>
+  const lessons = [
+    ['笔画越密，用笔越细', 'AI 用宽笔撑起字面，「公」居中，「寓」的横画最密。滑动下方控件，观察字里的白色空隙。'],
+    ['让整行字向右上走', '先把字的上部向右倾 7°，再让整行逆时针转 3°。横杠和笔锋本身还有小弧度。'],
+    ['让白边连成一片', '在字面下面铺一层加宽 12 的白笔画，再用加宽 17 的深靛色打底。每侧露出 6 格白边和 2.5 格深线。'],
+    ['用硬边画出厚度', '把最底层的深色轮廓复制一份，沿字组局部纵轴向下移 4.5 格。看 A 的底脚和「公」的长折笔下方。'],
+    ['大星点亮 I，小星收尾', '主星补在 I 上方，右上角的小星压住宝盖的边缘。悬停或聚焦大图，看看哪颗星会转动。']
+  ];
+  const artwork = document.querySelector('#artwork').content.querySelector('svg');
+  const sliders = Array.from(document.querySelectorAll('input'));
+  const steps = Array.from(document.querySelectorAll('.steps button'));
+  const save = document.querySelector('#save');
+  const sheet = document.querySelector('.sheet');
+  const samples = document.querySelectorAll('.sizes img');
+  let current = lessons.length - 1;
+
+  function render() {
+    const svg = artwork.cloneNode(true);
+    const layers = [
+      ['ink', 0, 0],
+      ['paper', 12, 2],
+      ['outline', 17, 2],
+      ['shadow', 17, 3]
+    ];
+    for (const [id, extra, firstStep] of layers) {
+      const group = svg.querySelector('#apt-' + id);
+      if (current < firstStep) {
+        group.remove();
+        continue;
+      }
+      group.querySelectorAll('use').forEach((use, index) => {
+        const width = sliders[index].valueAsNumber + extra;
+        use.setAttribute('stroke-width', String(Math.round(width * 10) / 10));
+      });
+    }
+    if (current === 0) svg.querySelector('#apt-letters').removeAttribute('transform');
+    if (current < 4) svg.querySelector('#apt-accents').remove();
+    sheet.replaceChildren(svg);
+    sliders.forEach(input => { input.nextElementSibling.value = input.value; });
+    const source = new XMLSerializer().serializeToString(svg);
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+    save.href = url;
+    samples.forEach(image => { image.src = url; });
+  }
+
+  function showStep(index) {
+    current = index;
+    steps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    document.querySelector('#title').textContent = lessons[index][0];
+    document.querySelector('#note').textContent = lessons[index][1];
+    render();
+  }
+
+  steps.forEach((button, index) => { button.onclick = () => showStep(index); });
+  sliders.forEach(input => { input.oninput = render; });
+  document.querySelector('#uniform').onclick = () => {
+    sliders.forEach(input => { input.value = '14'; });
+    render();
+  };
+  document.querySelector('#reset').onclick = () => {
+    sliders.forEach(input => { input.value = input.defaultValue; });
+    showStep(lessons.length - 1);
+  };
+  showStep(current);
+</script>
+</body>
+</html>

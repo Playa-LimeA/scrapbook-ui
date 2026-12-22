@@ -1,0 +1,4 @@
+interface:
+  display_name: "可爱手账拼贴风"
+  short_description: "设计手账拼贴风网页，复用或绘制智能体、导航与装饰图标，检查明暗底和小尺寸表现"
+  default_prompt: "用 $scrapbook-ui 设计这个页面，先查手账图标库，再按功能名补画缺少的图标。"

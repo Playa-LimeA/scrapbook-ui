@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 公寓 · 导航图标画法</title>
+  <style>
+    :root {
+      --ink: #302d4e;
+      --pen: #393359;
+      --violet: #5752d4;
+      --pale: #efeaff;
+      --line: #e4dfee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fffcf6 radial-gradient(#e9e3dc 1px, transparent 1.2px) center top / 22px 22px;
+      font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+    main { width: min(946px, 92%); margin: clamp(24px, 7vh, 76px) auto; }
+    button, a {
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      text-decoration: none;
+    }
+    :focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; }
+    .heading, .tools, .icons, .sizes, .steps { display: flex; align-items: center; }
+    .heading { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    h1, h2, p, pre, figure { margin: 0; }
+    h1 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.5; letter-spacing: -.04em; }
+    h1 span {
+      background: linear-gradient(transparent 76%, #ffe39c 76% 92%, transparent 92%);
+    }
+    h2 { font-size: 25px; }
+    .tools { gap: 10px; font-weight: 700; }
+    .tools a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px .5px #e3ddec;
+      font-size: 14px;
+      color: #4e43a7;
+    }
+    .tools a:hover { background: var(--pale); }
+    .icons { gap: 10px; flex-wrap: wrap; margin: 24px 0 36px; }
+    .icons button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 16px;
+      font-weight: 750;
+      border-radius: 15px;
+    }
+    .icons img { transform-origin: 50% 80%; }
+    .icons button:hover { background: var(--pale); }
+    .icons button[aria-pressed="true"] {
+      background: var(--violet);
+      color: white;
+      box-shadow: 0 3px .5px #393586;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .icons img { transition: transform 260ms cubic-bezier(.18, .87, .29, 1); }
+      .icons button:is(:hover,:focus-visible) img { transform: rotate(-9deg) translateY(-1.5px); }
+    }
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(215px, 35%) minmax(0,1fr);
+      gap: clamp(20px, 4vw, 46px);
+      align-items: start;
+    }
+    figure {
+      position: relative;
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 3px 1px #e6dfd6, 0 6px 14px #56415a13;
+      background: white;
+    }
+    figure::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 7%;
+      width: 90px;
+      height: 23px;
+      background: #a4a0f6e8 radial-gradient(#fff 1.3px, transparent 1.6px) center / 9px 9px;
+      transform: rotate(-7deg);
+      clip-path: polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%);
+    }
+    #board {
+      --lines: #7969bb24 1px, transparent 1px;
+      background: linear-gradient(var(--lines)), linear-gradient(90deg,var(--lines)), #f6f4ff;
+      background-size: 3.125% 3.125%;
+      border-radius: 12px;
+      aspect-ratio: 1;
+    }
+    #board svg { display: block; width: 100%; height: 100%; }
+    figcaption { text-align: center; padding: 12px 0 2px; font-size: 14px; color: #645a7d; }
+    .sizes { justify-content: space-around; margin-top: 16px; }
+    .sizes span { display: grid; justify-items: center; grid-template-rows: 32px auto; align-items: center; font-size: 13px; }
+    .intro { color: #574d6e; margin: 5px 0 18px; }
+    .steps { gap: 8px; align-items: stretch; }
+    .steps button {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 2px;
+      text-align: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 650;
+      font-size: 13px;
+      box-shadow: 0 2px .5px #e5dfec;
+    }
+    .steps button:hover { background: #f7f5ff; }
+    .steps button[aria-pressed=true] { background: var(--pale); border-color: var(--violet); box-shadow: 0 2px var(--violet); }
+    .steps svg { display: block; width: 36px; height: 36px; margin: 0 auto 3px; }
+    .detail { margin-top: 22px; }
+    .detail strong { display: block; color: #5145ae; margin-bottom: 4px; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 13px/1.6 Consolas, monospace;
+      background: #f4f0ff;
+      color: #473d76;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 730px) {
+      main { max-width: 550px; }
+      .workbench { grid-template-columns: minmax(0,1fr); }
+      .icons { gap: 4px; justify-content: space-between; margin: 20px 0 28px; }
+      .icons button { padding: 0 5px; font-size: 14px; gap: 4px; }
+      .icons img { width: 20px; height: 20px; }
+      .paper { display: flex; justify-content: center; gap: 6%; align-items: center; }
+      figure { width: min(70%,238px); }
+      .sizes { flex-direction: column; gap: 3px; margin: 0; }
+      .steps { gap: 5px; }
+      .steps button { font-size: 12px; }
+    }
+    @media (max-width: 455px) {
+      .icons button { flex-direction: column; padding: 6px 4px; flex: 1; font-size: 13px; }
+      .tools a { font-size: 13px; padding: 6px 9px; }
+      .steps svg { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="heading">
+    <h1>AI 公寓 · <span>导航图标画法</span></h1>
+    <div class="tools">
+      <a id="download" download>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>
+        </svg>
+        保存 SVG
+      </a>
+    </div>
+  </div>
+  <div class="icons" role="group" aria-label="选择图标"></div>
+  <section class="workbench" aria-labelledby="subject">
+    <div class="paper">
+      <figure>
+        <div id="board" aria-hidden="true"></div>
+        <figcaption>32 × 32 画布 · 主线宽 2.25</figcaption>
+      </figure>
+      <div class="sizes" aria-label="成品实际尺寸"></div>
+    </div>
+    <div>
+      <h2 id="subject"></h2>
+      <p class="intro"></p>
+      <div class="steps" role="group" aria-label="选择绘制步骤"></div>
+      <div class="detail" aria-live="polite">
+        <strong id="layer"></strong>
+        <p id="instruction"></p>
+        <pre><code id="source"></code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  // 每层依次记录名称、绘制提示和 SVG 图元。预览和保存共用这些路径，演示页可独立离线打开。
+  const icons = [
+    {
+      "key": "home",
+      "label": "首页",
+      "subject": "小屋",
+      "note": "屋檐向两边伸出，红屋顶盖住墙顶的接缝。门洞和「住户图鉴」共用同一种拱形。",
+      "parts": [
+        [
+          "奶油墙面",
+          "墙身从横坐标 6 到 26，底角用二次曲线轻轻收圆。",
+          "<path d=\"M6 13 V25 Q6 27 8 27 H24 Q26 27 26 25 V13 L16 5 Z\" fill=\"#fff7e6\" />"
+        ],
+        [
+          "蜂蜜色拱门",
+          "以 16 为中线，用半径 3.5 的半圆连接两边，门底与墙底齐平。",
+          "<path d=\"M12.5 27 v-6 a3.5 3.5 0 0 1 7 0 v6 Z\" fill=\"#ffcd67\" />"
+        ],
+        [
+          "珊瑚红屋顶",
+          "从左檐沿屋脊走到右檐，再折回内侧。两端做圆，最后盖住墙顶。",
+          "<path d=\"M2.8 13 L13.6 3.8 Q16 1.9 18.4 3.8 L29.2 13 Q31.5 15.4 28 17.1 Q26.9 17.6 25 16 L16 8.6 6.7 16.4 Q3.5 19 2.1 15.9 Q1.4 14.4 2.8 13 Z\" fill=\"#ff9385\" />"
+        ]
+      ]
+    },
+    {
+      "key": "library",
+      "label": "作品库",
+      "subject": "翻开的书",
+      "note": "下方露出一圈紫色封皮，纸页有厚度。两行短线和一枚书签分居书脊两侧。",
+      "parts": [
+        [
+          "紫色封皮",
+          "先画横向展开的大轮廓。用两段弧线在中间压出书脊，底部呼应上边的凹口。",
+          "<path d=\"M2 8 Q10 7 16 12 Q22 7 30 8 V27 Q23 25 16 29 Q9 25 2 27 Z\" fill=\"#9888ec\" />"
+        ],
+        [
+          "奶白纸页",
+          "左右各收进 2 格，纸页顶部向上提 3 格，底部露出紫色封皮。",
+          "<path d=\"M4 5 Q12 5 16 9 Q21 5 28 5 V23 Q21 23 16 27 Q11 23 4 23 Z\" fill=\"#fffaf0\" />"
+        ],
+        [
+          "书脊与字行",
+          "线宽降到 1.6。两个短笔画沿左页的弧度略微向下，右页留给书签。",
+          "<path d=\"M16 9 V26 M7.5 12 L12 13.1 M7.5 16.5 L11 17.5\" fill=\"none\" stroke-width=\"1.6\" />"
+        ],
+        [
+          "珊瑚色书签",
+          "书签顺着右页上缘垂下，尾部剪出 V 形缺口。用 1.7 的描边给填色留空间。",
+          "<path d=\"M20 6.6 Q23 5.3 25 5.2 V16.6 L22.5 14.6 L20 17 Z\" fill=\"#ff947d\" stroke-width=\"1.7\" />"
+        ]
+      ]
+    },
+    {
+      "key": "residents",
+      "label": "住户图鉴",
+      "subject": "星光拱门",
+      "note": "门框、门扇共用一条中轴。门槛向两边伸一点，右上角的四芒星打破对称。",
+      "parts": [
+        [
+          "外门框",
+          "半径 10 的半圆架在两条直边上。落脚点在纵坐标 28，顶端自然留出空隙。",
+          "<path d=\"M6 28 V13 a10 10 0 0 1 20 0 V28 Z\" fill=\"#fff8e6\" />"
+        ],
+        [
+          "淡紫门扇",
+          "圆心保持在 (16, 13)，半径缩到 6。内外拱线同心，门框厚度就能保持一致。",
+          "<path d=\"M10 28 V13 a6 6 0 0 1 12 0 V28 Z\" fill=\"#ac9aff\" />"
+        ],
+        [
+          "门槛",
+          "沿底边多伸出 3 格，用两端圆润的一笔压住整个拱门。",
+          "<path d=\"M3 28 H29\" fill=\"none\" />"
+        ],
+        [
+          "黄铜门把",
+          "小圆点靠右，以 0.9 的细描边围住浅黄填色，让小尺寸下仍能看见亮芯。",
+          "<circle cx=\"18.5\" cy=\"19\" r=\"1.45\" fill=\"#fff7af\" stroke-width=\".9\" />"
+        ],
+        [
+          "四芒星",
+          "四段内凹曲线围成一颗星。右上角轻压门框，保留中间完整的拱门轮廓。",
+          "<path d=\"M24.7 1 Q26 6 31 7 Q26 8 24.7 13 Q23.5 8 18.5 7 Q23.5 6 24.7 1 Z\" fill=\"#ffd765\" stroke-width=\"1.75\" />"
+        ]
+      ]
+    },
+    {
+      "key": "about",
+      "label": "本站说明",
+      "subject": "爱心信封",
+      "note": "信封比房子矮，折线把视线引到中心。粉色封蜡正好遮住交点。",
+      "parts": [
+        [
+          "淡黄信封",
+          "从 (3, 7) 起画 26 × 19 的圆角矩形，圆角半径用 3。上下多留白，保持信封的横向比例。",
+          "<rect x=\"3\" y=\"7\" width=\"26\" height=\"19\" rx=\"3\" fill=\"#fff1cc\" />"
+        ],
+        [
+          "折叠线",
+          "上盖两边斜向中心，下面两角各起一条短折线。折线继承主描边。",
+          "<path d=\"m4 8 12 10 L28 8 M4 25 l8 -9 M28 25 l-8 -9\" />"
+        ],
+        [
+          "粉色封蜡",
+          "从下方尖角出发，用左右两段三次曲线围成爱心，盖住折线交点。",
+          "<path d=\"M16 21 c-7 -4 -5 -10 0 -7 5 -3 7 3 0 7 Z\" fill=\"#ff8b9d\" stroke-width=\"1.8\" />"
+        ]
+      ]
+    }
+  ];
+  const get = selector => document.querySelector(selector);
+  const svgRoot = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"
+     fill="none" stroke="#393359" stroke-width="2.25"
+     stroke-linecap="round" stroke-linejoin="round">`;
+
+  function drawing(icon, end = icon.parts.length - 1) {
+    const shapes = icon.parts.slice(0, end + 1).map(part => '  ' + part[2]);
+    return [svgRoot, ...shapes, '</svg>', ''].join('\n');
+  }
+
+  function file(icon) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(drawing(icon));
+  }
+
+  function select(group, index) {
+    Array.from(group.children).forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+    });
+  }
+
+  function showLayer(icon, index) {
+    const [name, tip, shape] = icon.parts[index];
+    select(get('.steps'), index);
+    get('#board').innerHTML = drawing(icon, index);
+    get('#layer').textContent = '第 ' + (index + 1) + ' 层 · ' + name;
+    get('#instruction').textContent = tip;
+    get('#source').textContent = shape;
+  }
+
+  function showIcon(index) {
+    const icon = icons[index];
+    select(get('.icons'), index);
+    get('#download').href = file(icon);
+    get('#download').download = icon.key + '.svg';
+    get('#subject').textContent = icon.subject;
+    get('.intro').textContent = icon.note;
+    get('.sizes').replaceChildren();
+    for (const size of [19, 20, 22, 25]) {
+      const sample = document.createElement('span');
+      sample.innerHTML = '<img src="' + file(icon) + '" alt="" width="' + size + '" height="' + size + '">' + size + ' px';
+      get('.sizes').append(sample);
+    }
+    get('.steps').replaceChildren();
+    icon.parts.forEach(([name], step) => {
+      const button = document.createElement('button');
+      button.innerHTML = drawing(icon, step) + name;
+      button.querySelector('svg').setAttribute('aria-hidden', 'true');
+      button.onclick = () => showLayer(icon, step);
+      get('.steps').append(button);
+    });
+    showLayer(icon, icon.parts.length - 1);
+  }
+
+  icons.forEach((icon, index) => {
+    const button = document.createElement('button');
+    button.innerHTML = '<img src="' + file(icon) + '" alt="" width="25" height="25">' + icon.label;
+    button.onclick = () => showIcon(index);
+    get('.icons').append(button);
+  });
+  showIcon(0);
+</script>
+</body>
+</html>
